@@ -1,27 +1,27 @@
 package ma.emsi.costumersservice;
 
-import ma.emsi.costumersservice.entities.Costumer;
-import ma.emsi.costumersservice.repository.CostumerRepository;
+import ma.emsi.costumersservice.entities.Customer;
+import ma.emsi.costumersservice.repository.CustomerRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
-public class CostumersServiceApplication {
+public class CustomerServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(CostumersServiceApplication.class, args);
+        SpringApplication.run(CustomerServiceApplication.class, args);
     }
 
     @Bean
-    CommandLineRunner init(CostumerRepository costumerRepository) {
+    CommandLineRunner init(CustomerRepository customerRepository) {
         return args -> {
-          costumerRepository.save(Costumer.builder()
+          customerRepository.save(Customer.builder()
                   .name("Adnane")
                   .email("adnane@gmail.com")
                   .build());
-            costumerRepository.save(Costumer.builder()
+          customerRepository.save(Customer.builder()
                     .name("Ayman")
                     .email("ayman@gmail.com")
                     .build());
