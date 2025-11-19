@@ -1,0 +1,38 @@
+package ma.emsi.billingservice.web;
+
+import ma.emsi.billingservice.entities.Bill;
+import ma.emsi.billingservice.feign.CustomerServiceRertClient;
+import ma.emsi.billingservice.feign.InventoryServiceRestClient;
+import ma.emsi.billingservice.model.Customer;
+import ma.emsi.billingservice.repository.BillRepository;
+import ma.emsi.billingservice.repository.ProductItemRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class BillRestController {
+    @Autowired
+    private BillRepository  billRepository;
+    @Autowired
+    private ProductItemRepository productItemRepository;
+    @Autowired
+    private CustomerServiceRertClient  customerServiceRertClient;
+    @Autowired
+    private InventoryServiceRestClient inventoryServiceRestClient;
+    @GetMapping("/bills/{id}")
+    public Bill getBillById(@PathVariable Long id){
+        Bill bill = billRepository.findById(id).get();
+        Customer customer =
+                customerServiceRertClient.findCustomerById(bill.getCustomerId());
+        bill.setCustomer(customer);
+        bill.getProductItems().forEach(pi -> {
+            pi.setProduct(
+                    inventoryServiceRestClient.findProductById(pi.getProductId()));
+        });
+        return bill;
+    }
+}
